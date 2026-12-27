@@ -31,3 +31,22 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Datos, credenciales y herramientas locales
+/.datos/
+/local/
+/out/
+/.run/
+/INICIAR*.cmd
+/ADMIN-LOCAL.cmd
+.env
+.env.*
+!.env.example
+*.log
+*.jks
+*.p12
+*.pem
+*.key
+application-local.*
+application-dev.*
+*.antes3306
