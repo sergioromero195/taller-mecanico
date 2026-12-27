@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Mecánico | Clientes</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+    <div class="cabecera">
+        <h1>Taller Mecánico</h1>
+        <div class="sesion">
+            <span id="usuarioActual">Cargando sesión...</span>
+            <form id="formLogout" action="/logout" method="post">
+                <input type="hidden" id="csrfLogout">
+                <button type="submit" class="secundario">Cerrar sesión</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<main>
+    <h2 id="tituloFormulario">Registrar cliente</h2>
+    <form id="formCliente">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" maxlength="80" required>
+
+        <label for="apellidos">Apellidos</label>
+        <input type="text" id="apellidos" maxlength="120" required>
+
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" maxlength="254">
+
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" maxlength="20">
+
+        <div class="acciones">
+            <button type="submit" id="guardarCliente">Guardar cliente</button>
+            <button type="button" id="cancelarEdicion" class="secundario" hidden>Cancelar</button>
+        </div>
+    </form>
+    <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+
+    <section>
+        <h2>Lista de clientes</h2>
+        <label for="buscador">Buscar cliente</label>
+        <input type="search" id="buscador" placeholder="Nombre, apellidos, email, teléfono o ID">
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellidos</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody id="listaClientes"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>
