@@ -25,7 +25,7 @@ public class UsuarioService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "El email ya está registrado");
         }
 
-        if(usuarioRepository.buscarPorNombreUsuario(nombreUsuario) != null){
+        if (usuarioRepository.buscarPorNombreUsuario(nombreUsuario) != null) {
 
             throw new ResponseStatusException(HttpStatus.CONFLICT, "El nombre de usuario ya está en uso");
         }

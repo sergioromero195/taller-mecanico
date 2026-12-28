@@ -20,7 +20,6 @@ public class RegistroRequest {
     private String password;
 
 
-
     public RegistroRequest() {
     }
 

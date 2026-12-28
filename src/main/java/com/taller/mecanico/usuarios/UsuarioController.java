@@ -26,6 +26,7 @@ public class UsuarioController {
                 request.getPassword()
         );
     }
+
     @GetMapping("/me")
     public Map<String, Object> usuarioActual(Authentication authentication) {
         boolean admin = authentication.getAuthorities().stream()

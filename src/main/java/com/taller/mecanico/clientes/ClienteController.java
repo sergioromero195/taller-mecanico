@@ -14,43 +14,43 @@ public class ClienteController {
     private final ClienteService clienteService;
 
 
-    public ClienteController(ClienteService clienteService){
+    public ClienteController(ClienteService clienteService) {
 
         this.clienteService = clienteService;
     }
 
     @GetMapping
-    public List<Cliente> listarClientes(){
+    public List<Cliente> listarClientes() {
         return clienteService.listarClientes();
     }
 
     @PostMapping
-    public void registrarCliente(@Valid  @RequestBody Cliente cliente){
+    public void registrarCliente(@Valid @RequestBody Cliente cliente) {
         clienteService.registrarCliente(cliente);
 
 
     }
 
     @GetMapping("/{id}")
-    public Cliente buscarClientePorId(@PathVariable Long id){
+    public Cliente buscarClientePorId(@PathVariable Long id) {
 
-       Cliente cliente = clienteService.buscarClientePorId(id);
+        Cliente cliente = clienteService.buscarClientePorId(id);
 
-       if(cliente == null){
+        if (cliente == null) {
 
-           throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado");
 
-       }
-       return cliente;
+        }
+        return cliente;
     }
 
     @PutMapping("/{id}")
-    public void actualizarCliente(@PathVariable Long id, @Valid @RequestBody Cliente cliente){
+    public void actualizarCliente(@PathVariable Long id, @Valid @RequestBody Cliente cliente) {
 
-       boolean actualizado = clienteService.actualizarCliente(id, cliente);
+        boolean actualizado = clienteService.actualizarCliente(id, cliente);
 
-        if(!actualizado){
-            throw  new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado");
+        if (!actualizado) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado");
 
 
         }
@@ -59,10 +59,10 @@ public class ClienteController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void eliminarCliente(@PathVariable long id){
+    public void eliminarCliente(@PathVariable long id) {
         boolean eliminado = clienteService.eliminarCliente(id);
 
-        if(!eliminado){
+        if (!eliminado) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado");
 
         }

@@ -9,49 +9,36 @@ public class ClienteService {
 
     private final ClienteRepository clienteRepository;
 
-    public ClienteService(ClienteRepository clienteRepository){
+    public ClienteService(ClienteRepository clienteRepository) {
         this.clienteRepository = clienteRepository;
     }
 
-    public List<Cliente> listarClientes(){
+    public List<Cliente> listarClientes() {
         return clienteRepository.buscarTodos();
 
     }
 
-    public void registrarCliente(Cliente cliente){
+    public void registrarCliente(Cliente cliente) {
 
         clienteRepository.guardar(cliente);
 
     }
 
-    public Cliente buscarClientePorId(Long id){
+    public Cliente buscarClientePorId(Long id) {
 
         return clienteRepository.buscarPorId(id);
 
     }
 
-public boolean actualizarCliente(Long id, Cliente cliente){
+    public boolean actualizarCliente(Long id, Cliente cliente) {
 
         return clienteRepository.actualizar(id, cliente);
-}
+    }
 
-public boolean eliminarCliente(Long id){
-    return clienteRepository.eliminar(id);
+    public boolean eliminarCliente(Long id) {
+        return clienteRepository.eliminar(id);
 
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
+    }
 
 
 }
